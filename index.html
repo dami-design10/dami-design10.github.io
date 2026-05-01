@@ -1,128 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>My Personal Webpage</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damilare | Portfolio</title>
 
     <style>
-        body {
+        :root {
+            --primary: #0b3d91;
+            --secondary: #d4af37;
+            --bg: #f4f6fb;
+            --white: #ffffff;
+        }
+
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
             color: #333;
         }
 
         header {
-            background-color: navy;
+            background: linear-gradient(135deg, #0b3d91, #062a66);
             color: white;
             text-align: center;
-            padding: 30px;
+            padding: 60px 20px;
         }
 
         header h1 {
-            margin: 0;
-            font-size: 40px;
+            font-size: 42px;
+            margin-bottom: 10px;
         }
 
         header p {
             font-size: 18px;
+            opacity: 0.9;
         }
 
         section {
-            width: 80%;
-            margin: 20px auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
+            width: 85%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
         }
 
         h2 {
-            color: navy;
+            color: var(--primary);
+            margin-bottom: 15px;
         }
 
-        img {
-            width: 200px;
-            height: 200px;
+        .profile-img {
+            width: 180px;
+            height: 180px;
             border-radius: 50%;
             display: block;
-            margin: 10px auto;
+            margin: 15px auto;
             object-fit: cover;
+            border: 4px solid var(--secondary);
+        }
+
+        p {
+            line-height: 1.7;
         }
 
         ul {
+            padding-left: 20px;
             line-height: 1.8;
         }
 
-        footer {
-            background-color: navy;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            margin-top: 20px;
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
         }
 
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Button */
         button {
-            background-color: gold;
+            background: var(--secondary);
             border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+            padding: 12px 25px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
+            transition: 0.3s ease;
         }
 
         button:hover {
-            background-color: orange;
+            background: orange;
+            transform: translateY(-2px);
         }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 28px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>Oluwadamilare Fehintola</h1>
-        <p>Computer Engineering Student | Tech Lover | Media Personnel | Web Developer</p>
-    </header>
+<header>
+    <h1>Oluwadamilare Fehintola</h1>
+    <p>Computer Engineering Student | Tech Lover | Media Personnel | Web Developer</p>
+</header>
 
-    <section>
-        <img src="https://scontent.fiba2-1.fna.fbcdn.net/v/t39.30808-1/539922079_122121593222947574_3645495927298324092_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=105&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGGEXtgLOtEYQTUgkgjOzYktrVeNAM8qFO2tV40AzyoU2PQHkag0yuNqpjGVi2aWV9dpA0AW-vXAwS8Or9dP4v8&_nc_ohc=MXUihKWUZNsQ7kNvwGQVeXk&_nc_oc=AdqKHt4z8-cJ1j5drxE23E-LaD4AC1JYkS9qQm1pcYvBRSaCtnacxJ0GPchIGsYeH_E&_nc_zt=24&_nc_ht=scontent.fiba2-1.fna&_nc_gid=TXsjYJ5WWsutV6F-_YVT-A&_nc_ss=7a3a8&oh=00_Af2sJu-_YZ9MS_qNwLcFW5kgD_42FPxbUVE-QgK9zNtIrg&oe=69D93275" alt="My Photo">
+<section>
+    <img class="profile-img" src="https://scontent.fiba2-3.fna.fbcdn.net/v/t39.30808-6/685716722_122163913490947574_2703233572624397428_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHGl-Ydnv78sCfdC8I5ivNqOtxRRZLeYE863FFFkt5gT73VeLjY22PItzpZfL3kEyJl8UpCJXyy-Ll_AHNmSGEL&_nc_ohc=p1pQLd4ETfIQ7kNvwE6WRWE&_nc_oc=AdorDqrJNfYtrcyQPW5MefL2LciYnYsNjiowRZnDNkKYdVl2yfox-yVbj98Mzx9jDeg&_nc_zt=23&_nc_ht=scontent.fiba2-3.fna&_nc_gid=fWXYNHoevaXpTdue9Tw7yA&_nc_ss=7a2a8&oh=00_Af6ktjGWmmlBKUlTo3AaLthAWonPDMC86St-o1LEud3ojw&oe=69FACF89" alt="Profile">
 
-        <h2>About Me</h2>
-        <p>
-            My name is Damilare, and I am a Computer Engineering student with a strong passion for technology, coding, and 
-            continuous learning. I enjoy building websites and exploring how digital platforms work. Currently, I am developing
-            my skills in HTML, CSS, and JavaScript as I work toward becoming a skilled web developer.
-        </p>
+    <h2>About Me</h2>
+    <p>
+        I am Damilare, a Computer Engineering student passionate about technology, coding, and continuous learning. 
+        I enjoy building modern, responsive websites and understanding how digital systems work.
+    </p>
 
-        <p>
-            Beyond web development, I am also interested in media and digital communication. I enjoy creating content, working with 
-            graphics, managing social media platforms, and learning how technology can be used in the media industry. I believe that
-            combining technical skills with creativity and media knowledge will help me stand out and make a positive impact in the digital world.
+    <p>
+        Beyond coding, I am deeply involved in media and digital communication — from content creation to livestreaming 
+        and social media management. I combine technical skills with creativity to stand out in the digital space.
+    </p>
+</section>
 
-        </p>
-    </section>
+<section>
+    <h2>My Hobbies</h2>
+    <ul>
+        <li>Programming</li>
+        <li>Listening to music</li>
+        <li>Event Livestreaming</li>
+    </ul>
+</section>
 
-    <section>
-        <h2>My Hobbies</h2>
-        <ul>
-            <li>Programming</li>
-            <li>Listening to music</li>
-            <li>Watching movies</li>
-        </ul>
-    </section>
+<section>
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="https://scontent.fiba2-3.fna.fbcdn.net/v/t39.30808-6/687043216_122163912974947574_1699229535981952188_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeG4zm3rHDtEeYCtv_GbM8mF4xiXUaYK-6DjGJdRpgr7oA_INXOVWTYvn1K_PujzOa7lvhJ-keIsjZOjWdWXHSMp&_nc_ohc=G9RcKHj7-VUQ7kNvwF_PuLc&_nc_oc=AdoP4fAXdtVBGvPK_K8eImKTv6SGLdCB4ypwE9Hxwe5EZY1y5oLgt0U9b8pugUqHsSQ&_nc_zt=23&_nc_ht=scontent.fiba2-3.fna&_nc_gid=v2uvJlEOguWRJwks3Z8MhA&_nc_ss=7a2a8&oh=00_Af5SG-JlrDCQsHUyTeaLBIKwS7qwyeOavL7yTPMuXl3LqQ&oe=69FACA02">
+        <img src="https://scontent.fiba2-3.fna.fbcdn.net/v/t39.30808-6/685918705_122163913016947574_7744178432150463232_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGdmePE_35axviU9OxQ0uFAlK3CnberMBGUrcKdt6swESyRwdidMGUssM73cjx6kd5mLNdOyb5ScFf0-uVI2tR3&_nc_ohc=Fa8Eq1IwkoEQ7kNvwH_37lo&_nc_oc=Ado1MDVOS3wgFP9BHfroI62I_RpDCbv4bHoKb9DTyMknD6uuHF-pq1RmDNFow28nb_o&_nc_zt=23&_nc_ht=scontent.fiba2-3.fna&_nc_gid=JxSoYAlxQr7mK2yRcyo-xw&_nc_ss=7a2a8&oh=00_Af5Vtm0clxc_2XqRsUEIsUQDobyt0hLiYGYdiwROUSH46w&oe=69FAE83B">
+        <img src="https://scontent.fiba2-3.fna.fbcdn.net/v/t39.30808-6/685142704_122163912920947574_4073324600313558785_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFn4-uG3sAup3f30H-WnTwT9RkrP1mte3D1GSs_Wa17cIvKmKA6CK62_2SWr4qsnoSklkfU3s0TSivi4mV4devw&_nc_ohc=AR_oR4CsyacQ7kNvwEO0DUN&_nc_oc=AdrUPDgMy2xJYie6m4NcRnmoF7QA0ISJy4kaLbViEdZTco8VraRcvRLSpfBAn9JhbAs&_nc_zt=23&_nc_ht=scontent.fiba2-3.fna&_nc_gid=61rbNwBPCggYize_6yS-bQ&_nc_ss=7a2a8&oh=00_Af47pEku7-w4Wx8EDRUMPq0unltEc8erhLeMsbrhMoLfQw&oe=69FAC2E2">
+    </div>
+</section>
 
-    <section>
-        
-    </section>
+<section>
+    <h2>Contact Me</h2>
+    <p>Email: lifeissimpledontrush@gmail.com</p>
+    <p>Phone: +2349031341855</p>
 
-    <section>
-        <h2>Contact Me</h2>
-        <p>Email: lifeissimpledontrush@gmail.com</p>
-        <p>Phone: +2349031341855</p>
+    <button onclick="alert('Message feature coming soon 😎')">Send Message</button>
+</section>
 
-        <button>Send Message</button>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Damilare. All Rights Reserved.</p>
-    </footer>
+<footer>
+    <p>&copy; 2026 Damilare. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
